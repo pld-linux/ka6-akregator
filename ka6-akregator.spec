@@ -1,19 +1,19 @@
 #
 # Conditional build:
 %bcond_with	tests		# build with tests
-%define		kdeappsver	26.08.3
+%define		kdeappsver	26.12.0
 %define		kframever	5.94.0
 %define		qtver		5.15.2
 %define		kaname		akregator
 Summary:	A KDE Feed Reader
 Summary(pl.UTF-8):	Czytnik kanałów dla KDE
 Name:		ka6-%{kaname}
-Version:	26.08.3
+Version:	26.12.0
 Release:	1
 License:	GPL v2+/LGPL v2.1+
 Group:		X11/Libraries
 Source0:	https://download.kde.org/stable/release-service/%{kdeappsver}/src/%{kaname}-%{version}.tar.xz
-# Source0-md5:	64ac3a33033386efb76ae44b93fadcf9
+# Source0-md5:	e24f1223d0029f0e931cebb1cedb1c7c
 URL:		http://www.kde.org/
 BuildRequires:	Qt6Core-devel >= %{qtver}
 BuildRequires:	Qt6Gui-devel
@@ -112,6 +112,7 @@ rm -rf $RPM_BUILD_ROOT
 %ghost %{_libdir}/libakregatorprivate.so.6
 %{_libdir}/qt6/plugins/akregatorpart.so
 %dir %{_libdir}/qt6/plugins/pim6/kcms/akregator
+%{_libdir}/qt6/plugins/pim6/kcms/akregator/akregator_config_accounts.so
 %{_libdir}/qt6/plugins/pim6/kcms/akregator/akregator_config_advanced.so
 %{_libdir}/qt6/plugins/pim6/kcms/akregator/akregator_config_appearance.so
 %{_libdir}/qt6/plugins/pim6/kcms/akregator/akregator_config_archive.so
@@ -120,6 +121,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_libdir}/qt6/plugins/pim6/kcms/akregator/akregator_config_plugins.so
 %{_libdir}/qt6/plugins/pim6/kcms/akregator/akregator_config_security.so
 %{_libdir}/qt6/plugins/pim6/kcms/akregator/akregator_config_userfeedback.so
+%dir %{_libdir}/qt6/plugins/pim6/akregator
+%dir %{_libdir}/qt6/plugins/pim6/akregator/accountplugins
+%{_libdir}/qt6/plugins/pim6/akregator/accountplugins/akregator_miniflux_plugin.so
 %{_libdir}/qt6/plugins/pim6/kontact/kontact_akregatorplugin.so
 %{_desktopdir}/org.kde.akregator.desktop
 %{_datadir}/config.kcfg/akregator.kcfg
